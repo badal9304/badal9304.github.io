@@ -5,7 +5,7 @@
 
 // Each item is a paragraph on the About page.
 export const bio = [
-  'I’m Badal Ranjan, a UI/UX Designer with 4+ years of experience across enterprise software, travel and digital products.',
+  'I’m Badal Ranjan, a UI/UX Designer with 5+ years of experience (4+ in UI/UX) across enterprise software, travel and digital products.',
   'I enjoy problems where the details matter: complex workflows, information-heavy interfaces, multi-step interactions, and systems that need to stay consistent as they grow.',
   'At Coforge, I’m the lead designer on a global invoicing platform for Pacific International Lines (PIL), a Singapore-based shipping line. Before that, I designed dealer service-operations tools for Toyota across two projects. My work spans requirement workshops, workflow design, design systems and prototypes that move into working front ends.',
   'AI is part of how I work. I use Claude and Claude Code to vibe-code working prototypes, so ideas can be clicked through and reviewed early instead of argued over in static mockups. I built this portfolio the same way.',

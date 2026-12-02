@@ -9,7 +9,7 @@ export const site = {
   // Search and social sharing. Titles stay under 60 characters, descriptions 140 to 160.
   title: 'Badal Ranjan – Senior UI/UX Designer | Portfolio',
   description:
-    'Portfolio of Badal Ranjan, a Senior UI/UX Designer with 4+ years designing enterprise workflows, dashboards and mobile apps. See case studies and get in touch.',
+    'Portfolio of Badal Ranjan, a Senior UI/UX Designer with 5+ years designing enterprise workflows, dashboards and mobile apps. See case studies and get in touch.',
   url: 'https://badal9304.github.io/',
   jobTitle: 'Senior UI/UX Designer',
   ogImage: '/og/default.jpg',
@@ -17,7 +17,7 @@ export const site = {
   email: 'badalranjan9@gmail.com',
 
   // Small line above the headline on the home page.
-  eyebrow: 'Badal Ranjan · UI/UX Designer · 4+ years',
+  eyebrow: 'Badal Ranjan · UI/UX Designer · 5+ years',
 
   // Each item is one line of the big headline on the home page.
   headline: ['Complex problems.', 'Clear experiences.'],
