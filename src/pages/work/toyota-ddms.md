@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/CaseStudy.astro
 order: 3
+comingSoon: true
 group: selected
 toc: true
 category: Enterprise software · Automotive

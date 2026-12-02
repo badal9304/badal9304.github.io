@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/CaseStudy.astro
 order: 5
+comingSoon: true
 group: selected
 category: Enterprise UX · Data-heavy interfaces
 title: Internal dashboards for sales, operations and leads

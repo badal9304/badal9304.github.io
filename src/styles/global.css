@@ -111,6 +111,21 @@ a:hover .arrow-link::after { transform: translateX(4px); }
 .more-work a:hover .more-title::after { transform: translateX(4px); }
 .more-cat { font-size: var(--text-sm); color: var(--muted); }
 
+/* Locked case studies ("comingSoon: true") */
+.soon-tag { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.8125rem; font-weight: 500; padding: 0.3rem 0.75rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+.soon-tag::before { content: ''; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); }
+.soon-cover { position: relative; }
+.soon-cover .type-cover-cat { visibility: hidden; }
+.soon-cover .soon-tag { position: absolute; top: 1rem; right: 1rem; box-shadow: 0 2px 10px rgb(0 0 0 / 0.08); }
+.project.is-soon { cursor: default; }
+.project.is-soon .cover { opacity: 0.75; }
+.soon-text { display: inline-block; font-size: var(--text-sm); color: var(--muted); margin-top: 1rem; }
+.more-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.more-work li.is-soon:last-child .more-row { border-bottom: 1px solid var(--line); }
+.more-work li.is-soon .more-title::after { content: none; }
+.soon-note { margin-block: 2.5rem 4rem; padding: 2rem; border: 1px solid var(--line); border-radius: var(--radius); max-width: 40rem; display: grid; gap: 1rem; justify-items: start; }
+.soon-note p { color: var(--muted); }
+
 /* Principles */
 .principles { padding-bottom: var(--section); }
 .principle-list { display: grid; gap: 2rem var(--gutter); counter-reset: principle; }
@@ -235,6 +250,10 @@ a:hover .arrow-link::after { transform: translateX(4px); }
 .job .summary { max-width: var(--measure); margin-top: 0.75rem; }
 .job ul { list-style: disc; padding-left: 1.2rem; max-width: var(--measure); margin-top: 0.7rem; color: var(--muted); }
 .job li + li { margin-top: 0.35rem; }
+.job-projects { display: grid; gap: 1.5rem; margin-top: 1.25rem; }
+.job-project { padding-left: 1rem; border-left: 2px solid var(--line); }
+.job-project h4 { font-family: var(--font-body); font-size: var(--text-base); font-weight: 600; }
+.job-project .summary { margin-top: 0.4rem; }
 .rows > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-block: 0.6rem; }
 .rows dt { color: var(--muted); font-size: var(--text-sm); padding-top: 0.15rem; }
 .rows dd { max-width: var(--measure); }

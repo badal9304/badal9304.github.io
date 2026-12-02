@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/CaseStudy.astro
 order: 4
+comingSoon: true
 group: selected
 category: Travel technology
 title: WanderOn website redesign

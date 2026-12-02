@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/CaseStudy.astro
 order: 6
+comingSoon: true
 group: more
 category: Travel · Campaign landing pages
 title: Ad landing pages for travel campaigns

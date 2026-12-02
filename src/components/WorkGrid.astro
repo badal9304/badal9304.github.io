@@ -31,17 +31,32 @@ const more = projects.filter((p: any) => p.group === 'more');
 
 <ul class="work-grid">
   {
-    selected.map((p: any, i: number) => (
-      <li class="project">
-        <a href={p.url}>
-          <Cover project={p} tone={tones[(i + 1) % tones.length]} />
-          <p class="eyebrow">{p.category}</p>
-          <h3>{p.title}</h3>
-          <p class="summary">{p.summary}</p>
-          <span class="arrow-link">View project</span>
-        </a>
-      </li>
-    ))
+    selected.map((p: any, i: number) =>
+      p.comingSoon ? (
+        <li class="project is-soon">
+          <div class="project-card">
+            <div class="soon-cover">
+              <Cover project={p} tone={tones[(i + 1) % tones.length]} />
+              <span class="soon-tag">Case study on the way</span>
+            </div>
+            <p class="eyebrow">{p.category}</p>
+            <h3>{p.title}</h3>
+            <p class="summary">{p.summary}</p>
+            <span class="soon-text">Hold on, it’s being written up</span>
+          </div>
+        </li>
+      ) : (
+        <li class="project">
+          <a href={p.url}>
+            <Cover project={p} tone={tones[(i + 1) % tones.length]} />
+            <p class="eyebrow">{p.category}</p>
+            <h3>{p.title}</h3>
+            <p class="summary">{p.summary}</p>
+            <span class="arrow-link">View project</span>
+          </a>
+        </li>
+      )
+    )
   }
 </ul>
 
@@ -50,14 +65,23 @@ const more = projects.filter((p: any) => p.group === 'more');
     <div class="more-work">
       <h3 class="more-head">More work</h3>
       <ul>
-        {more.map((p: any) => (
-          <li>
-            <a href={p.url}>
-              <span class="more-title">{p.title}</span>
-              <span class="more-cat">{p.category}</span>
-            </a>
-          </li>
-        ))}
+        {more.map((p: any) =>
+          p.comingSoon ? (
+            <li class="is-soon">
+              <div class="more-row">
+                <span class="more-title">{p.title}</span>
+                <span class="soon-tag">Case study on the way</span>
+              </div>
+            </li>
+          ) : (
+            <li>
+              <a href={p.url}>
+                <span class="more-title">{p.title}</span>
+                <span class="more-cat">{p.category}</span>
+              </a>
+            </li>
+          )
+        )}
       </ul>
     </div>
   )

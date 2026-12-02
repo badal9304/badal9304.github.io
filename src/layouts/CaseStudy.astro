@@ -1,7 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Cover from '../components/Cover.astro';
-import { projects } from '../data/projects';
+import { openProjects } from '../data/projects';
 import { site } from '../data/site';
 
 const { frontmatter, headings = [] } = Astro.props;
@@ -27,8 +27,10 @@ const schema = {
 const sections = f.toc ? headings.filter((h: any) => h.depth === 2) : [];
 
 // The next case study in the site's order, wrapping round to the first.
-const i = projects.findIndex((p: any) => p.url === url);
-const next = projects[(i + 1) % projects.length];
+// Locked case studies ("comingSoon: true") are skipped.
+const i = openProjects.findIndex((p: any) => p.url === url);
+const next = openProjects[(i + 1) % openProjects.length];
+const soon = Boolean(f.comingSoon);
 ---
 
 <BaseLayout
@@ -37,7 +39,8 @@ const next = projects[(i + 1) % projects.length];
   image={ogImage}
   imageAlt={f.ogImage ? f.coverAlt : site.ogImageAlt}
   type="article"
-  schema={schema}
+  schema={soon ? undefined : schema}
+  noindex={soon}
 >
   <article class="wrap">
     <header class="page-head">
@@ -46,6 +49,14 @@ const next = projects[(i + 1) % projects.length];
       <p class="lede">{f.headline ?? f.summary}</p>
     </header>
 
+    {soon ? (
+      <div class="soon-note">
+        <span class="soon-tag">Case study on the way</span>
+        <p>Hold on, this one is still being written up. Meanwhile, have a look at the case studies that are ready.</p>
+        <a class="btn btn-primary" href="/#work">See ready case studies</a>
+      </div>
+    ) : (
+    <>
     <dl class="facts">
       <div><dt>Company</dt><dd>{f.company}</dd></div>
       <div><dt>Period</dt><dd>{f.period}</dd></div>
@@ -72,6 +83,8 @@ const next = projects[(i + 1) % projects.length];
         <slot />
       </div>
     </div>
+    </>
+    )}
 
     <nav class="next" aria-label="Case studies">
       <a href="/#work">All work</a>

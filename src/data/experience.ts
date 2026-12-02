@@ -7,7 +7,8 @@
 export const bio = [
   'I’m Badal Ranjan, a UI/UX Designer with 4+ years of experience across enterprise software, travel and digital products.',
   'I enjoy problems where the details matter: complex workflows, information-heavy interfaces, multi-step interactions, and systems that need to stay consistent as they grow.',
-  'At Coforge, I work on Toyota’s Digital Dealer Management System, collaborating with product and engineering teams to turn requirements into thoughtful, implementation-ready experiences. My work spans feature design, workflow refinement, interaction patterns and reusable UI components.',
+  'At Coforge, I’m the lead designer on a global invoicing platform for Pacific International Lines (PIL), a Singapore-based shipping line. Before that, I designed dealer service-operations tools for Toyota across two projects. My work spans requirement workshops, workflow design, design systems and prototypes that move into working front ends.',
+  'AI is part of how I work. I use Claude and Claude Code to vibe-code working prototypes, so ideas can be clicked through and reviewed early instead of argued over in static mockups. I built this portfolio the same way.',
   'Earlier work in travel and digital products taught me to approach design from different perspectives, understand varied user needs, and adapt solutions to each product’s context.',
   'My approach is practical and collaborative. I ask questions, challenge unclear assumptions, consider edge cases, and look for ways to make an experience easier to understand without adding complexity.',
   'For me, good UX comes from clear thinking, deliberate decisions, and attention to the details that make a product feel coherent.',
@@ -15,7 +16,7 @@ export const bio = [
 
 export const skills = [
   { group: 'Product & UX', items: ['User journeys', 'Workflow mapping', 'Information architecture', 'Interaction design'] },
-  { group: 'Interface design', items: ['Wireframing', 'Prototyping', 'Responsive layouts', 'Complex tables and dashboards'] },
+  { group: 'Interface design', items: ['Wireframing', 'Prototyping', 'AI-assisted prototyping (vibe coding)', 'Responsive layouts', 'Complex tables and dashboards'] },
   { group: 'Design systems', items: ['Reusable components', 'Variants', 'Design patterns', 'Visual consistency'] },
   { group: 'Product delivery', items: ['Requirements analysis', 'Stakeholder collaboration', 'Design reviews', 'Design specifications', 'Developer handoff'] },
 ];
@@ -23,6 +24,8 @@ export const skills = [
 export const tools = [
   { group: 'Design', items: 'Figma, FigJam, Framer, Sketch' },
   { group: 'Research and analytics', items: 'Google Analytics 4, Hotjar, Mixpanel, Notion' },
+  { group: 'AI and vibe coding', items: 'Claude, Claude Code, ChatGPT' },
+  { group: 'Prototyping in code', items: 'HTML/CSS, React + TypeScript + Tailwind CSS, Astro (built with AI)' },
   { group: 'Motion and visual', items: 'After Effects, Premiere Pro, Illustrator, Photoshop' },
 ];
 
@@ -31,14 +34,33 @@ export const experience = [
     period: 'Sept 2025 to now',
     role: 'Senior UX Designer',
     company: 'Coforge',
-    client: 'Toyota',
-    summary:
-      'Designing features for Toyota’s Digital Dealer Management System, an enterprise platform that gives dealerships one view of sales, inventory and after-sales work.',
-    points: [
-      'Design features end to end, from requirements and workflow mapping to high-fidelity screens and handoff.',
-      'Build interactive prototypes and refine workflows with product managers and developers.',
-      'Help build a design system of reusable dashboard components.',
-      'Run quick feedback sessions and heuristic reviews to check early design decisions.',
+    summary: '',
+    points: [],
+    // Each project is shown under the job, newest first.
+    projects: [
+      {
+        name: 'PIL project',
+        client: 'Pacific International Lines (PIL), Singapore',
+        summary:
+          'Lead and only designer for a global invoicing platform for Pacific International Lines (PIL), a Singapore-based shipping line, designing it from scratch.',
+        points: [
+          'Ran UI/UX for requirement-gathering workshops with PIL stakeholders in Singapore, and refined the workshop plan.',
+          'Built the product’s design language on the IBM Carbon Design System, adapted to PIL’s brand colours, for desktop dashboards and data-heavy screens.',
+          'Designed invoice management, master data and business-rule-engine screens, including country-specific invoicing rules across regions.',
+          'Vibe-coded HTML/CSS prototypes with Claude for quick client reviews, then moved approved screens into a working React + TypeScript + Tailwind CSS front end.',
+        ],
+      },
+      {
+        name: 'Toyota projects',
+        client: 'Toyota',
+        summary: 'Designed enterprise products for Toyota across two projects, focused on dealer service operations.',
+        points: [
+          'Redesigned service workshop tools, including a service-bay scheduling timeline with job cards and status colours, built from stakeholder feedback.',
+          'Designed iPad screens for daily appointment tracking and a parts-preparation status board, working from client specifications.',
+          'Redesigned the package selection flow in the parts catalogue used for issuing repair orders.',
+          'Worked directly with Toyota stakeholders to review prototypes and refine the designs.',
+        ],
+      },
     ],
   },
   {

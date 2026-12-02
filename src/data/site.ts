@@ -30,7 +30,7 @@ export const site = {
 
   // The lines next to the intro: label, company name, then what you did there.
   timeline: [
-    { label: 'Now', company: 'Coforge', text: 'Designing for Toyota client' },
+    { label: 'Now', company: 'Coforge', text: 'Designing for PIL (Singapore) and Toyota' },
     { label: 'Before', company: 'WanderOn', text: 'Travel website, landing pages and internal dashboards' },
     { label: 'Earlier', company: 'Bestie Inc.', text: 'Motion graphics' },
   ],
