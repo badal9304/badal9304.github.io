@@ -128,31 +128,6 @@ a:hover .arrow-link::after { transform: translateX(4px); }
 .soon-note { margin-block: 2.5rem 4rem; padding: 2rem; border: 1px solid var(--line); border-radius: var(--radius); max-width: 40rem; display: grid; gap: 1rem; justify-items: start; }
 .soon-note p { color: var(--muted); }
 
-/* Request-access gate for confidential case studies */
-.gate { padding-block: clamp(3rem, 6vw, 5rem); }
-.gate-card { max-width: 46rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.5rem); }
-.gate-tag, .lock-tag { display: inline-flex; gap: 0.4rem; align-items: center; font-size: 0.8125rem; font-weight: 500; padding: 0.3rem 0.75rem; border-radius: 999px; background: var(--tone-4); color: var(--ink); }
-.lock-tag { margin-top: 0.75rem; }
-.gate-card h2 { font-size: var(--text-xl); font-weight: 400; margin-top: 1rem; line-height: 1.2; }
-.gate-lead { color: var(--muted); margin-top: 0.75rem; }
-.gate-form { margin-top: 1.75rem; display: grid; gap: 1rem; }
-.gate-fields { display: grid; gap: 1rem; }
-@media (min-width: 640px) { .gate-fields { grid-template-columns: 1fr 1fr; } }
-.gate label { display: grid; gap: 0.35rem; font-size: var(--text-sm); font-weight: 500; }
-.gate input, .gate textarea { font: inherit; font-size: var(--text-base); font-weight: 400; padding: 0.65rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--ground); color: var(--ink); width: 100%; }
-.gate input:focus, .gate textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: #fff; }
-.gate-form .btn { justify-self: start; }
-.gate-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.gate-status { font-size: var(--text-sm); color: var(--muted); min-height: 1.2em; }
-.gate-divider { display: flex; align-items: center; gap: 1rem; margin: 2rem 0 1rem; font-size: var(--text-sm); color: var(--muted); }
-.gate-divider::before, .gate-divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-.gate-code { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-.gate-code input { flex: 1 1 14rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.gate-code .gate-status { flex-basis: 100%; }
-.zoom { position: fixed; inset: 0; background: rgb(15 20 30 / 0.85); display: grid; place-items: center; padding: 2rem; z-index: 50; cursor: zoom-out; }
-.zoom[hidden] { display: none; }
-.zoom img { max-width: 100%; max-height: 100%; border-radius: var(--radius); background: #fff; }
-
 /* Principles */
 .principles { padding-bottom: var(--section); }
 .principle-list { display: grid; gap: 2rem var(--gutter); counter-reset: principle; }

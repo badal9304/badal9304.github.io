@@ -77,19 +77,3 @@ the time period for the results, and screenshots.
 EDITING NOTE: Add specifics where you have them: what the old site got wrong, the main changes
 to navigation and trip pages, and screenshots (put images in public/images/wanderon/).
 
-## Case studies shared on request (PIL)
-
-The PIL case study is locked. Visitors see a request-access form; requests are emailed to you through FormSubmit. You reply with the access code, and the page unlocks in their browser (the code is remembered on that browser).
-
-- The case study text and images are **encrypted** in `public/protected/pil-invoicing.json`. The plain text is **not** in this repo; keep your private copy (`pil-private.zip`) somewhere safe.
-- `gated: true` at the top of `src/pages/work/pil-invoicing.md` turns the lock on. Remove it (and put the text back) to make the case study public again.
-
-### To change the case study or the access code
-
-1. Copy `pil-invoicing.md` from your private copy into `src/pages/work/`, and its images into `public/images/pil/`. Remove the `gated: true` line for now.
-2. Make your edits, then run `npm run build`.
-3. Run `ACCESS_CODE=YOUR-CODE node tools/protect.mjs pil-invoicing` (a new code here changes the code; everyone needs the new one).
-4. Put `gated: true` back, replace the text below the `---` with the short comment, and delete the plain images from `public/images/pil/` (keep `hero.webp`).
-5. Update your private copy, then commit and push. Never commit the plain text or images.
-
-The first request after going live sends a one-time "activate form" email from FormSubmit to your address. Click the link in it, or requests won't reach you.
