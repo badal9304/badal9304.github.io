@@ -11,6 +11,7 @@ export const personSchema = {
   url: site.url,
   image: new URL('/images/badal-ranjan.webp', site.url).href,
   email: `mailto:${site.email}`,
+  telephone: site.phone,
   worksFor: { '@type': 'Organization', name: 'Coforge' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Rajasthan Technical University, Kota' },
   knowsAbout: skills.flatMap((s) => s.items),

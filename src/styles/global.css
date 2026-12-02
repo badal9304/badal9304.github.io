@@ -271,6 +271,8 @@ a:hover .arrow-link::after { transform: translateX(4px); }
 .site-footer { padding-block: var(--section) 2.5rem; margin-top: var(--section); background: linear-gradient(var(--line), var(--line)) top center / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
 .contact-head { font-size: var(--text-2xl); font-weight: 300; line-height: 1.05; letter-spacing: -0.03em; max-width: 16ch; }
 .contact-text { color: var(--muted); max-width: 46ch; margin-top: 1.25rem; }
+.contact-phone { display: block; width: fit-content; margin-top: 0.9rem; font-family: var(--font-display); font-weight: 300; font-size: clamp(1.25rem, 2.6vw, 2rem); letter-spacing: -0.01em; color: var(--muted); text-decoration: none; }
+.contact-phone:hover { color: var(--accent); }
 .contact-mail { display: inline-block; margin-top: 2rem; font-family: var(--font-display); font-weight: 300; font-size: clamp(1.6rem, 4.5vw, 3.4rem); letter-spacing: -0.02em; line-height: 1.1; text-decoration-thickness: 2px; text-decoration-color: var(--accent); text-underline-offset: 0.14em; word-break: break-word; }
 .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: clamp(3rem, 7vw, 6rem); font-size: var(--text-sm); color: var(--muted); }
 .foot-row ul { display: flex; flex-wrap: wrap; gap: 1.5rem; }

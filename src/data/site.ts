@@ -15,6 +15,8 @@ export const site = {
   ogImage: '/og/default.jpg',
   ogImageAlt: 'Badal Ranjan, Senior UI/UX Designer, in a lavender suit in a bright office',
   email: 'badalranjan9@gmail.com',
+  // Phone with country code, shown under the email in the contact section.
+  phone: '+91-8130172979',
 
   // Small line above the headline on the home page.
   eyebrow: 'Badal Ranjan · UI/UX Designer · 5+ years',
