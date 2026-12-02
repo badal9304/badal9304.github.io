@@ -61,6 +61,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainE
                         <h4>{pr.name}<span class="muted"> · {pr.client} client</span></h4>
                         <p class="summary">{pr.summary}</p>
                         <ul>{pr.points.map((pt) => <li>{pt}</li>)}</ul>
+                        {pr.url && <a class="arrow-link" href={pr.url}>Read the case study</a>}
                       </div>
                     ))}
                   </div>

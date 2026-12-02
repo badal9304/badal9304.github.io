@@ -1,7 +1,8 @@
 ---
 layout: ../../layouts/CaseStudy.astro
-order: 6
+order: 7
 comingSoon: true
+moreNote: "Leads grew 127%, revenue 2.3x"
 group: more
 category: Travel · Campaign landing pages
 title: Ad landing pages for travel campaigns

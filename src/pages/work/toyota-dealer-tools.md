@@ -1,16 +1,17 @@
 ---
 layout: ../../layouts/CaseStudy.astro
-order: 3
+order: 4
 comingSoon: true
-group: selected
+moreNote: "Two projects, web and iPad"
+group: more
 toc: true
 category: Enterprise software · Automotive
-title: Toyota Digital Dealer Management System
-shortTitle: Toyota DDMS
-headline: Bringing clarity and consistency to complex dealership workflows.
-summary: Designing features, workflows and reusable components for an enterprise platform that gives dealerships one view of sales, inventory and after-sales work.
+title: Dealer service tools for Toyota
+shortTitle: Toyota
+headline: Dealer-facing workflows for service, parts and appointments.
+summary: Dealer-facing workflows for service, parts and appointment management across web and iPad, across two Toyota projects.
 company: Coforge, for Toyota
-period: Sept 2025 to now
+period: Sept 2025 to Oct 2026
 role: UI/UX designer
 tools: Figma, FigJam
 contributions:
@@ -22,13 +23,13 @@ contributions:
   - Design systems
   - Product and engineering collaboration
   - Developer handoff
-seoTitle: "Toyota Dealer Management System UX | Badal Ranjan"
-seoDescription: "How Badal Ranjan designs features, workflows and reusable components at Coforge for Toyota's Digital Dealer Management System, an enterprise dealer platform."
+seoTitle: "Toyota Dealer Service Tools UX | Badal Ranjan"
+seoDescription: "Dealer-facing workflows for service, parts and appointment management that Badal Ranjan designed at Coforge across two Toyota projects."
 ---
 
 ## Project overview
 
-Toyota’s Digital Dealer Management System is an enterprise platform that gives dealerships one view of their sales, inventory and after-sales work. I joined the project at Coforge in September 2025, and I design features across the product with the product and engineering teams.
+At Coforge, I designed enterprise products for Toyota across two projects, focused on dealer service operations, working with the product and engineering teams from September 2025 to October 2026.
 
 Working on an enterprise platform requires more than designing individual screens. It means understanding how information, actions and connected workflows fit together, and making sure the experience stays predictable across the product.
 

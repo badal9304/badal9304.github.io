@@ -69,7 +69,10 @@ const more = projects.filter((p: any) => p.group === 'more');
           p.comingSoon ? (
             <li class="is-soon">
               <div class="more-row">
-                <span class="more-title">{p.title}</span>
+                <span class="more-text">
+                  <span class="more-title">{p.title}</span>
+                  {p.moreNote && <span class="more-note">{p.moreNote}</span>}
+                </span>
                 <span class="soon-tag">Case study on the way</span>
               </div>
             </li>

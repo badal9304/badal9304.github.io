@@ -1,8 +1,9 @@
 ---
 layout: ../../layouts/CaseStudy.astro
-order: 5
+order: 6
 comingSoon: true
-group: selected
+moreNote: "Process efficiency improved 50%"
+group: more
 category: Enterprise UX · Data-heavy interfaces
 title: Internal dashboards for sales, operations and leads
 shortTitle: Internal dashboards

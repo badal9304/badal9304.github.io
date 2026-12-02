@@ -44,7 +44,7 @@ When you add an image, save it as .webp if you can, and give the `<img>` a `widt
 
 These used to be hidden comments in the case study files. They live here so they are not published in the page source.
 
-### toyota-ddms.md
+### toyota-dealer-tools.md
 
 EDITING NOTE: This case study describes the approach without naming confidential features.
 Where you're allowed to, add a real example under "Information architecture and interaction decisions"

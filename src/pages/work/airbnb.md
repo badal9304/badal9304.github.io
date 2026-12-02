@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/CaseStudy.astro
-order: 1
+order: 3
 title: Airbnb app redesign
 summary: A redesign of the Airbnb mobile app, from login to payment, to cut information overload and make booking quicker.
 company: Airbnb (concept project)
@@ -9,7 +9,7 @@ role: UI/UX designer
 tools: Figma
 cover: /images/airbnb/hero.webp
 coverAlt: Two phones showing the redesigned Airbnb home screen and booking screen in dark mode
-group: featured
+group: selected
 contributions:
   - User research
   - Competitor analysis
@@ -24,6 +24,12 @@ seoTitle: "Airbnb App Redesign Case Study | Badal Ranjan"
 seoDescription: "A UX case study redesigning the Airbnb mobile app from login to payment: user research, personas, a journey map and before-and-after screens by Badal Ranjan."
 ogImage: /og/airbnb.jpg
 ---
+
+## At a glance
+
+- **The brief:** a design-sprint concept to make booking on the Airbnb app feel less overwhelming, from login to payment.
+- **The key decision:** show fewer, better things first: the most-used filters, personal recommendations and every payment option on one screen.
+- **What I did:** quick research from interviews and app-store reviews, personas, a journey map, high-fidelity screens and a clickable prototype.
 
 ## Problem statement
 
@@ -112,6 +118,22 @@ Expedia and Booking.com both do two things well:
 The journey for booking a stay.
 
 <img src="/images/airbnb/journey-map.webp" alt="User journey map for booking a stay on Airbnb" width="2000" height="695" loading="lazy" decoding="async" />
+
+## The key decision
+
+<div class="decisions">
+
+<div class="decision">
+  <h3>Show fewer, better options first</h3>
+  <dl>
+    <div><dt>Problem</dt><dd>Users said they felt overwhelmed by choice and got lost in long, scrolling pages during booking.</dd></div>
+    <div><dt>Reasoning</dt><dd>Expedia and Booking.com do well with personal recommendations and clear filters. So the redesign puts the most useful filters up front, adds “Recommended for you”, and keeps payment on one screen.</dd></div>
+    <div><dt>Trade-off</dt><dd>Less-used filters move one tap deeper, and the page shows fewer listings at once.</dd></div>
+    <div><dt>User benefit</dt><dd>Less scrolling, fewer decisions per screen, and a clear total before paying.</dd></div>
+  </dl>
+</div>
+
+</div>
 
 ## High-fidelity mockups
 

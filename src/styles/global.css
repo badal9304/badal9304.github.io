@@ -123,6 +123,8 @@ a:hover .arrow-link::after { transform: translateX(4px); }
 .more-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; padding-block: 1.1rem; border-top: 1px solid var(--line); }
 .more-work li.is-soon:last-child .more-row { border-bottom: 1px solid var(--line); }
 .more-work li.is-soon .more-title::after { content: none; }
+.more-text { display: grid; gap: 0.2rem; }
+.more-note { font-size: var(--text-sm); color: var(--muted); }
 .soon-note { margin-block: 2.5rem 4rem; padding: 2rem; border: 1px solid var(--line); border-radius: var(--radius); max-width: 40rem; display: grid; gap: 1rem; justify-items: start; }
 .soon-note p { color: var(--muted); }
 
@@ -175,6 +177,17 @@ a:hover .arrow-link::after { transform: translateX(4px); }
 .steps li { counter-increment: step; position: relative; padding: 0.9rem 0 0.9rem 2.25rem; border-top: 1px solid var(--line); }
 .steps li + li { margin-top: 0; }
 .steps li::before { content: counter(step); position: absolute; left: 0; top: 1.05rem; font-size: var(--text-sm); color: var(--muted); }
+
+/* Wide diagrams and tables in case studies */
+.prose .wide-fig { margin: 2.5rem 0; }
+@media (min-width: 1000px) { .prose .wide-fig { width: min(calc(100vw - 2 * var(--gutter) - 16px), 1100px); } }
+@media (min-width: 1100px) { .has-toc .prose .wide-fig { width: min(calc(min(100vw, var(--max)) - 3 * var(--gutter) - 14rem - 16px), 1000px); } }
+.prose .wide-fig img { margin: 0; width: 100%; height: auto; border: 1px solid var(--line); }
+.prose table { width: 100%; border-collapse: collapse; margin-block: 1.5rem; font-size: var(--text-sm); }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--line); }
+.prose th { font-weight: 600; color: var(--ink); }
+.prose td:first-child { font-weight: 500; white-space: nowrap; color: var(--ink); }
+.prose td { color: var(--muted); }
 
 /* Design decision cards */
 .decisions { display: grid; gap: 1.25rem; margin-block: 1.5rem; }

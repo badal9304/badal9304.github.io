@@ -1,8 +1,9 @@
 ---
 layout: ../../layouts/CaseStudy.astro
-order: 4
+order: 5
 comingSoon: true
-group: selected
+moreNote: "Site traffic grew 112%"
+group: more
 category: Travel technology
 title: WanderOn website redesign
 shortTitle: WanderOn website

@@ -17,6 +17,12 @@ seoDescription: "A fintech UX case study for Rupyy by CarDekho: a homepage redes
 ogImage: /og/rupyy.jpg
 ---
 
+## At a glance
+
+- **The key decision:** when to show loan eligibility. Dealers see it early because showroom buyers are ready to buy. Website visitors see it at the end, once intent is clearer, because every credit check costs money.
+- **What I designed:** a homepage redesign and two separate loan journeys, one for dealers and one for customers, with clickable prototypes for both.
+- **My role:** UI/UX designer, from competitor benchmarking to high-fidelity screens and prototypes.
+
 ## Context and scope
 
 Rupyy, a fintech platform under CarDekho, helps people get vehicle loans online. It serves two groups: customers exploring loans on the website, and dealers helping walk-in buyers at showrooms. The homepage and loan journey were unclear, not very engaging and not transparent about eligibility, which led to high drop-offs and wasted effort.
@@ -62,7 +68,7 @@ I looked at BankBazaar, Navi, KreditBee and Paisabazaar. All three patterns belo
       <li>Multi-language support for Tier 2 and Tier 3 city users.</li>
       <li>Subtle animations add visual impact while keeping the focus on the QR code.</li>
       <li>An instant loan eligibility check, in the hero and as a sticky button. It lowers bounce rate, prompts action straight away and gets users into the funnel fast.</li>
-      <li>3D icons in line with current UI trends.</li>
+      <li>3D icons give the page a more current feel next to competitors like KreditBee, Slice and Navi.</li>
     </ul>
   </figcaption>
   <div class="fold-shots">
@@ -87,7 +93,7 @@ I looked at BankBazaar, Navi, KreditBee and Paisabazaar. All three patterns belo
 <figure class="fold">
   <figcaption>
     <h3>3rd fold</h3>
-    <ul><li>An improved UI for this component.</li></ul>
+    <ul><li>Changed the 2×2 grid of centred cards into a numbered list with left-aligned text, so each benefit is easier to read on a narrow screen.</li><li>Large step numbers give the section a clear reading order.</li></ul>
   </figcaption>
   <div class="fold-shots">
     <div class="shot before"><img src="/images/rupyy/fold-3-before.webp" alt="Original third fold" loading="lazy" decoding="async" width="372" height="786" /><span>Before</span></div>
@@ -109,7 +115,7 @@ I looked at BankBazaar, Navi, KreditBee and Paisabazaar. All three patterns belo
 <figure class="fold">
   <figcaption>
     <h3>5th fold</h3>
-    <ul><li>UI improvements.</li></ul>
+    <ul><li>Moved the Google rating up, directly under the video, so the trust signal is seen first.</li><li>Grouped the four headline numbers into cards so they read as one block.</li><li>Added banking and lending partners straight after, to build trust before the user is asked for details.</li></ul>
   </figcaption>
   <div class="fold-shots">
     <div class="shot before"><img src="/images/rupyy/fold-5-before.webp" alt="Original fifth fold" loading="lazy" decoding="async" width="377" height="792" /><span>Before</span></div>
@@ -136,7 +142,6 @@ I looked at BankBazaar, Navi, KreditBee and Paisabazaar. All three patterns belo
     <h3>7th fold</h3>
     <ul>
       <li>Added FAQs to answer common questions, reduce friction and give users confidence when deciding.</li>
-      <li>The footer design is not finished.</li>
     </ul>
   </figcaption>
   <div class="fold-shots">
@@ -212,7 +217,32 @@ In the original two-wheeler loan process, users didn’t know whether they were 
 
 ## Why two separate flows
 
+<div class="decisions">
+
+<div class="decision">
+  <h3>Show eligibility early for dealers, late for customers</h3>
+  <dl>
+    <div><dt>Problem</dt><dd>Users didn’t know whether they qualified until they had entered everything. Dealers wasted time on buyers who would never get a loan.</dd></div>
+    <div><dt>Reasoning</dt><dd>Showroom walk-ins are high intent, so a credit check up front pays off. Website visitors are mostly browsing, so an early check for everyone would cost a lot for little return.</dd></div>
+    <div><dt>Trade-off</dt><dd>Two flows to design and maintain, and customers on the website still wait until the end to see their eligibility.</dd></div>
+    <div><dt>User benefit</dt><dd>Dealers qualify buyers in a few steps. Customers explore freely, and the business only pays for credit checks once intent is clear.</dd></div>
+  </dl>
+</div>
+
+</div>
+
+In more detail:
+
 1. **CIBIL checks cost money.** Running one for every user adds backend and running costs.
 2. **Dealer walk-ins are high intent.** People who visit a showroom usually mean to buy, so it’s worth showing their CIBIL score and lender options early.
 3. **Website visitors are exploring.** Most are still browsing. Running a CIBIL check too early for them would add a lot of cost for little return.
 4. **The flow is designed around cost.** To avoid wasted credit checks, the customer flow runs the CIBIL check at the end, once basic details are in and intent is clearer.
+
+## How I’d measure success
+
+These are the numbers I’d track once the new journeys are live:
+
+- **Eligibility checks started** from the homepage, compared with the old page.
+- **Drop-off between steps** in each loan journey, especially just after the credit result.
+- **Dealer time to qualify a buyer**, from first details to a yes or no.
+- **Cost per credit check that leads to an application**, to confirm the two-flow split is paying off.
