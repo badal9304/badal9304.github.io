@@ -1,0 +1,135 @@
+---
+// Shown in place of a case study marked "gated: true".
+// Visitors request access (emailed to the site owner through FormSubmit) or
+// enter an access code, which decrypts public/protected/<slug>.json in the browser.
+import { site } from '../data/site';
+const { slug, title } = Astro.props;
+---
+
+<div class="gate" data-gate data-slug={slug}>
+  <section class="gate-card" data-gate-panel>
+    <p class="gate-tag"><span aria-hidden="true">🔒</span> Shared on request</p>
+    <h2>This case study covers client work that’s still in progress</h2>
+    <p class="gate-lead">I share it directly with recruiters and hiring teams. Request access below and I’ll email you an access code.</p>
+
+    <form class="gate-form" data-request-form>
+      <input type="hidden" name="_subject" value={`Portfolio: access request for “${title}”`} />
+      <input type="hidden" name="_template" value="table" />
+      <input type="text" name="_honey" class="gate-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="gate-fields">
+        <label>Name<input name="name" required autocomplete="name" /></label>
+        <label>Work email<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Company<input name="company" required autocomplete="organization" /></label>
+        <label>Role (optional)<input name="role" autocomplete="organization-title" placeholder="e.g. Design manager" /></label>
+      </div>
+      <label class="gate-wide">Anything I should know? (optional)<textarea name="message" rows="3"></textarea></label>
+      <button class="btn btn-primary" type="submit">Request access</button>
+      <p class="gate-status" data-request-status role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="gate-divider"><span>Already have a code?</span></div>
+
+    <form class="gate-code" data-code-form>
+      <label class="sr-only" for="access-code">Access code</label>
+      <input id="access-code" name="code" placeholder="Enter access code" autocomplete="off" autocapitalize="characters" spellcheck="false" required />
+      <button class="btn" type="submit">Unlock</button>
+      <p class="gate-status" data-code-status role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <div data-gate-content hidden></div>
+  <div class="zoom" data-zoom-overlay hidden><img alt="" /></div>
+</div>
+
+<script define:vars={{ email: site.email }}>
+  const root = document.querySelector('[data-gate]');
+  const slug = root.dataset.slug;
+  const storeKey = `access:${slug}`;
+  const panel = root.querySelector('[data-gate-panel]');
+  const content = root.querySelector('[data-gate-content]');
+
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+  async function unlock(rawCode) {
+    const code = rawCode.trim().toUpperCase();
+    const res = await fetch(`/protected/${slug}.json`, { cache: 'no-store' });
+    const pack = await res.json();
+    const enc = new TextEncoder();
+    const base = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: b64(pack.salt), iterations: pack.iterations, hash: 'SHA-256' },
+      base,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt']
+    );
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(pack.iv) }, key, b64(pack.data));
+    content.innerHTML = new TextDecoder().decode(plain);
+    content.hidden = false;
+    panel.hidden = true;
+    try { localStorage.setItem(storeKey, code); } catch (e) {}
+    setUpZoom();
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+
+  function setUpZoom() {
+    const overlay = root.querySelector('[data-zoom-overlay]');
+    const big = overlay.querySelector('img');
+    content.querySelectorAll('img[data-zoom]').forEach((img) => {
+      img.style.cursor = 'zoom-in';
+      img.tabIndex = 0;
+      const open = () => { big.src = img.src; big.alt = img.alt; overlay.hidden = false; };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', (e) => { if (e.key === 'Enter') open(); });
+    });
+    overlay.addEventListener('click', () => { overlay.hidden = true; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') overlay.hidden = true; });
+  }
+
+  // Code form
+  const codeForm = root.querySelector('[data-code-form]');
+  const codeStatus = root.querySelector('[data-code-status]');
+  codeForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    codeStatus.textContent = 'Checking…';
+    try {
+      await unlock(codeForm.code.value);
+      codeStatus.textContent = '';
+    } catch (err) {
+      codeStatus.textContent = 'That code didn’t work. Check it and try again.';
+    }
+  });
+
+  // Request form
+  const reqForm = root.querySelector('[data-request-form]');
+  const reqStatus = root.querySelector('[data-request-status]');
+  reqForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (reqForm._honey.value) return;
+    const btn = reqForm.querySelector('button');
+    btn.disabled = true;
+    reqStatus.textContent = 'Sending…';
+    const data = Object.fromEntries(new FormData(reqForm));
+    delete data._honey;
+    data.page = location.href;
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error();
+      reqForm.reset();
+      reqStatus.textContent = 'Thanks! Your request has been sent. You’ll get an access code by email.';
+    } catch (err) {
+      reqStatus.innerHTML = `Something went wrong. Please email me at <a href="mailto:${email}">${email}</a> instead.`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // Returning visitor with a saved code
+  try {
+    const saved = localStorage.getItem(storeKey);
+    if (saved) unlock(saved).catch(() => localStorage.removeItem(storeKey));
+  } catch (e) {}
+</script>

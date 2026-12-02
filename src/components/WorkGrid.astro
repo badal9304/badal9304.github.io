@@ -15,6 +15,7 @@ const more = projects.filter((p: any) => p.group === 'more');
         <Cover project={featured} eager tone="var(--tone-1)" />
         <div class="featured-body">
           <p class="eyebrow">Featured · {featured.category}</p>
+          {featured.gated && <p class="lock-tag"><span aria-hidden="true">🔒</span> Shared on request</p>}
           <h3>{featured.title}</h3>
           <p class="featured-headline">{featured.headline}</p>
           {featured.contributions && (
@@ -22,7 +23,7 @@ const more = projects.filter((p: any) => p.group === 'more');
               {featured.contributions.map((c: string) => <li>{c}</li>)}
             </ul>
           )}
-          <span class="arrow-link">Read the case study</span>
+          <span class="arrow-link">{featured.gated ? 'Request access' : 'Read the case study'}</span>
         </div>
       </a>
     </article>

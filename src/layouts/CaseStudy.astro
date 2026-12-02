@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Cover from '../components/Cover.astro';
+import AccessGate from '../components/AccessGate.astro';
 import { openProjects } from '../data/projects';
 import { site } from '../data/site';
 
@@ -68,6 +69,7 @@ const soon = Boolean(f.comingSoon);
       <Cover project={f} eager />
     </div>
 
+    {f.gated ? <AccessGate slug={url.split('/').filter(Boolean).pop()} title={f.title} /> : (
     <div class={sections.length ? 'case-body has-toc' : 'case-body'}>
       {
         sections.length > 0 && (
@@ -83,6 +85,7 @@ const soon = Boolean(f.comingSoon);
         <slot />
       </div>
     </div>
+    )}
     </>
     )}
 
