@@ -26,7 +26,7 @@ seoDescription: "How Badal Ranjan, lead designer at Coforge, is designing a glob
 ogImage: /og/pil.jpg
 ---
 
-<p class="note">The platform is still being built and the real screens are confidential. The visuals here are simplified redraws, not the real screens.</p>
+<p class="note">The platform is still being built. The sample screens come from my clickable workshop prototype and use dummy data. The diagrams are simplified redraws.</p>
 
 ## At a glance
 
@@ -72,6 +72,25 @@ The prototype grew to 30+ screens. The platform is desktop only, so every screen
 | Control | Approvals inbox, enquiry, reconciliation, month-end close, reports |
 
 It also has global search, light and dark modes, and four languages.
+
+## Sample screens
+
+Three screens from the workshop prototype, with dummy data. Select a screen to see it full size.
+
+<figure class="wide-fig">
+  <a href="/images/pil/sample-home.webp" target="_blank" rel="noopener" aria-label="Open full-size screen"><img src="/images/pil/sample-home.webp" alt="Home dashboard for a billing executive in India, showing invoiced, ready and blocked bills of lading by vessel, system health alerts and what is blocking invoices" width="1456" height="835" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Home.</strong> A billing executive sees today’s vessels, how many bills are invoiced, ready or blocked, and what needs fixing first, from missing data to a delayed exchange rate.</figcaption>
+</figure>
+
+<figure class="wide-fig">
+  <a href="/images/pil/sample-invoice-list.webp" target="_blank" rel="noopener" aria-label="Open full-size screen"><img src="/images/pil/sample-invoice-list.webp" alt="Invoice list with tabs for ready to invoice and invoices, filters, and a table of invoices with e-invoice, payment and finance posting status" width="1456" height="835" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Invoice list.</strong> One list for finding and acting on invoices, after the separate hub was merged in. Each row shows its e-invoice, payment and finance posting status at a glance.</figcaption>
+</figure>
+
+<figure class="wide-fig">
+  <a href="/images/pil/sample-rule-engine.webp" target="_blank" rel="noopener" aria-label="Open full-size screen"><img src="/images/pil/sample-rule-engine.webp" alt="Business rule engine listing rules grouped by invoice creation, validation and payment, with trigger event, scope, country, priority, status and effective date" width="1495" height="808" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Business rule engine.</strong> Rules are grouped by what they do, with country differences flagged in line. This is version 8 of the screen, one of the three I took to review.</figcaption>
+</figure>
 
 ## Key decisions
 
